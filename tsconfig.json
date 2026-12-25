@@ -1,6 +1,5 @@
 {
 	"compilerOptions": {
-		/* Basic Options */
 		"target": "es2018",
 		"module": "esNext",
 		"lib": ["esnext", "dom"],
@@ -9,27 +8,24 @@
 		"jsx": "preserve",
 		"incremental": true,
 		"noEmit": true,
-
-		/* Strict Type-Checking Options */
 		"strict": true,
 		"noImplicitAny": true,
 		"strictNullChecks": true,
-
-		/* Additional Checks */
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
 		"noImplicitReturns": false,
-		"noFallthroughCasesInSwitch": false,
+		"noFallthroughCasesInSwitch": true,
 		"noUncheckedIndexedAccess": true,
-
-		/* Module Resolution Options */
-		"baseUrl": ".",
-		"paths": { "/*": ["*"] },
-		"moduleResolution": "node",
+		"paths": {
+			"/*": ["./*"]
+		},
+		"moduleResolution": "bundler",
 		"resolveJsonModule": true,
 		"types": ["node"],
 		"esModuleInterop": true,
-		"preserveSymlinks": true
+		"preserveSymlinks": true,
+		"skipLibCheck": true,
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo"
 	},
 	"exclude": ["./.meteor/**", "./packages/**"]
 }

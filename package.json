@@ -3,28 +3,29 @@
 	"private": true,
 	"scripts": {
 		"start": "meteor run --exclude-archs=web.browser.legacy",
-		"upgrade": "concurrently --prefix-colors auto --names meteor,bun 'bun run upgrade:meteor' 'bun run upgrade:bun'",
+		"upgrade": "bun update --latest",
 		"upgrade:meteor": "meteor update --all-packages",
 		"upgrade:bun": "npm-check-updates --upgrade --install=always --packageManager=bun",
-		"lint": "tsc --noEmit --skipLibCheck",
-		"check": "biome check --write --unsafe ."
+		"lint": "tsc --noEmit",
+		"check": "deno fmt --use-tabs --quiet; oxlint --fix-dangerously --quiet; timeout 3s biome check --write --unsafe .",
+		"all": "bun run upgrade; bun run check; bun run lint"
 	},
 	"dependencies": {
-		"@babel/runtime": "^7.24.8",
-		"bootstrap": "^5.3.3",
-		"bson": "^6.8.0",
-		"react": "^18.3.1",
-		"react-bootstrap": "^2.10.4",
-		"react-dom": "^18.3.1",
-		"react-router-dom": "^6.25.1",
-		"react-use": "^17.5.1",
-		"yup": "^1.4.0"
+		"@babel/runtime": "^8.1.8",
+		"bootstrap": "^5.3.9",
+		"bson": "^8.0.0",
+		"react": "^19.3.1",
+		"react-bootstrap": "^2.10.10",
+		"react-dom": "^19.3.1",
+		"react-router-dom": "^7.18.8",
+		"react-use": "^17.6.1",
+		"yup": "^1.7.1"
 	},
 	"devDependencies": {
-		"@types/meteor": "^2.9.8",
-		"@types/react": "^18.3.3",
-		"@types/react-dom": "^18.3.0",
-		"typescript": "^5.5.4"
+		"@types/meteor": "^2.9.11",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"typescript": "^7.1.2"
 	},
 	"meteor": {
 		"mainModule": {

@@ -12,8 +12,9 @@ export const Authorize = ({ roles, children }: AuthCheckProps) => {
 	if (
 		user == null ||
 		(Array.isArray(roles) && !user?.roles?.some((role) => roles.includes(role)))
-	)
+	) {
 		return null;
+	}
 	return <>{children}</>;
 };
 

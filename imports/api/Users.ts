@@ -29,8 +29,9 @@ type CreateWithRolesOptions = AccountsCreateUserOptions & { roles?: Role[] };
 
 const createAsync = async (options: CreateWithRolesOptions) => {
 	const userId = await Accounts.createUserAsync(options);
-	if (userId)
+	if (userId) {
 		await Meteor.users.updateAsync(userId, { $set: { roles: options.roles } });
+	}
 	return userId;
 };
 
